@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mood2Movie</title>
+  <meta name="theme-color" content="#111111"/>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="title">
+      <div class="logo">🎬</div>
+      <div>
+        <h1>Mood2Movie</h1>
+        <p class="subtitle">A cute mood quiz that picks the perfect film from your PDF list ✨</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Connect your master film list (PDF)</h2>
+
+      <div class="grid2">
+        <div class="block">
+          <h3>Option A — Use a PDF URL (best for auto-updates)</h3>
+          <p class="muted">Host your PDF somewhere (GitHub raw, Dropbox direct link, etc.). When you update that PDF, the app uses the latest automatically.</p>
+          <label class="label">PDF URL</label>
+          <input id="pdfUrl" type="url" placeholder="https://…/Master%20Film%20List.pdf" />
+          <div class="row">
+            <button id="loadUrlBtn" class="primary">Load from URL</button>
+            <button id="saveUrlBtn">Save URL</button>
+          </div>
+          <p id="urlStatus" class="status"></p>
+        </div>
+
+        <div class="block">
+          <h3>Option B — Pick a PDF file on your phone</h3>
+          <p class="muted">You can re-pick the updated PDF anytime.</p>
+          <input id="pdfFile" type="file" accept="application/pdf" />
+          <div class="row">
+            <button id="loadFileBtn" class="primary">Load file</button>
+          </div>
+          <p id="fileStatus" class="status"></p>
+        </div>
+      </div>
+
+      <details class="details">
+        <summary>How to host the PDF for true “auto-sync”</summary>
+        <ol>
+          <li>Put your PDF on a cloud location that provides a direct-download link (not an HTML preview page).</li>
+          <li>Paste that direct link into the PDF URL box above and tap “Save URL”.</li>
+          <li>When you add movies to the PDF later, replace the file at the same URL. Next app open → updated list.</li>
+        </ol>
+      </details>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <div class="pill" id="movieCountPill">No list loaded</div>
+        <button id="startQuizBtn" class="primary" disabled>Start quiz</button>
+      </div>
+    </section>
+
+    <section class="card" id="quizCard" hidden>
+      <h2>2) Mood Quiz</h2>
+      <div class="muted" id="quizProgress"></div>
+      <div class="progressWrap"><div class="progressBar" id="progressBar"></div></div>
+      <div id="questionHost"></div>
+      <div class="row space">
+        <button id="backBtn">Back</button>
+        <button id="nextBtn" class="primary">Next</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2>3) Your match</h2>
+      <div id="resultHost"></div>
+      <div class="row space">
+        <button id="restartBtn">Retake quiz</button>
+        <button id="rerollBtn" class="primary">Reroll (same mood)</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="muted">Installable PWA: open in Safari → Share → “Add to Home Screen”. Android Chrome → menu → “Install app”.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Saved ✨</div>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs" type="module"></script>
+  <script src="./app.js" type="module"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+    }
+  </script>
+</body>
+</html>
